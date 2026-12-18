@@ -257,6 +257,26 @@ nav::-webkit-scrollbar{display:none}
 @keyframes muzzle{from{transform:scale(.35);opacity:1}to{transform:scale(1.7);opacity:0}}
 #arena.shake{animation:shake .3s ease-out}
 @keyframes shake{0%,100%{transform:none}20%{transform:translate(-4px,2px)}40%{transform:translate(4px,-2px)}60%{transform:translate(-3px,1px)}80%{transform:translate(3px,-1px)}}
+#arena.shake2{animation:shake2 .34s ease-out}
+@keyframes shake2{0%,100%{transform:none}15%{transform:translate(-7px,3px)}30%{transform:translate(7px,-4px)}50%{transform:translate(-6px,2px)}70%{transform:translate(5px,-2px)}85%{transform:translate(-3px,1px)}}
+/* 爆发模式：战场氛围 */
+#arena.burst{border-color:rgba(255,140,66,.55);box-shadow:0 0 0 1px rgba(255,140,66,.25),0 0 34px rgba(255,120,50,.22) inset}
+#arena.burst .fig.left svg{filter:drop-shadow(0 0 10px rgba(255,150,60,.55))}
+/* 连击/爆发徽章 */
+.combo-chip{position:absolute;top:10px;left:12px;z-index:7;pointer-events:none;font-family:var(--mono);font-weight:800;font-size:14px;color:var(--green);background:rgba(8,14,10,.78);border:1px solid var(--line2);border-radius:4px;padding:4px 10px;letter-spacing:1px}
+.combo-chip.hot{color:#ff8c42;border-color:rgba(255,140,66,.6);text-shadow:0 0 8px rgba(255,140,66,.6)}
+.burst-chip{position:absolute;top:10px;right:12px;z-index:7;pointer-events:none;font-family:var(--mono);font-weight:800;font-size:12.5px;color:#ffb066;background:linear-gradient(90deg,rgba(96,40,10,.85),rgba(40,18,8,.85));border:1px solid rgba(255,140,66,.65);border-radius:4px;padding:4px 12px;letter-spacing:2px;animation:burstPulse 1s ease-in-out infinite}
+@keyframes burstPulse{0%,100%{opacity:.85;box-shadow:0 0 6px rgba(255,140,66,.25)}50%{opacity:1;box-shadow:0 0 18px rgba(255,140,66,.55)}}
+.combo-pop{position:absolute;z-index:6;pointer-events:none;font-family:var(--mono);font-weight:800;font-size:22px;color:var(--green);text-shadow:0 2px 8px #000;animation:comboPop .9s cubic-bezier(.2,.7,.4,1) forwards}
+.combo-pop.hot{color:#ff8c42;font-size:27px;text-shadow:0 0 14px rgba(255,140,66,.8),0 2px 8px #000}
+@keyframes comboPop{0%{transform:translateY(6px) scale(.6);opacity:0}25%{transform:translateY(-4px) scale(1.15);opacity:1}100%{transform:translateY(-40px) scale(1);opacity:0}}
+/* 爆发态弹道/爆炸/伤害 */
+.bullet.hot{background:linear-gradient(90deg,transparent,#ffb347,#fff);box-shadow:0 0 14px #ff7a3d,0 0 4px #ffd27a;height:5px}
+.boom.hot{width:60px;height:60px;background:radial-gradient(circle,#fff8d0 0%,#ff8c42 38%,rgba(255,60,20,0) 72%);animation:boomHot .4s ease-out forwards}
+@keyframes boomHot{from{transform:scale(.2);opacity:1}to{transform:scale(2.1);opacity:0}}
+.dmg.hot{font-size:27px;animation:dmgHot .85s ease-out forwards}
+@keyframes dmgHot{0%{transform:translateY(0) scale(1.35);opacity:1}30%{transform:translateY(-10px) scale(1)}100%{transform:translateY(-52px) scale(1);opacity:0}}
+.muzzle.big{width:44px;height:44px;margin:-22px 0 0 -10px;background:radial-gradient(circle,#fff 0%,#ffd27a 26%,rgba(255,120,40,.7) 52%,rgba(255,120,40,0) 76%)}
 
 /* 题面 */
 .q-word{font-family:var(--mono);font-size:44px;font-weight:700;color:#fff;letter-spacing:1px;word-break:break-all}
@@ -405,7 +425,7 @@ nav::-webkit-scrollbar{display:none}
 }
 .hide{display:none!important}
 .btn.big{height:44px;font-size:15px}
-.g-wrap{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.g-wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .g-item{border:1px solid var(--line);background:rgba(16,24,19,.72);padding:12px 8px;text-align:center;position:relative;overflow:hidden}
 .g-item.own{border-color:var(--green2)}
 .g-av{width:64px;height:64px;margin:0 auto;border:1px solid var(--line2);background:#0b110d;overflow:hidden}
@@ -513,6 +533,106 @@ svg,img{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
   .heat{grid-template-columns:repeat(auto-fill,minmax(12px,1fr))}
 }
 
+/* ---------------- 首页小卡立绘 / 任务中心 ---------------- */
+.mode.mode-sm{min-height:150px}
+.mode-fig.sm{width:96px;right:3%;opacity:.9}
+.mode-title.sm{font-size:22px;letter-spacing:1px}
+.task-row{display:flex;align-items:center;justify-content:space-between;gap:16px}
+
+/* ---------------- 触屏拼写选项 ---------------- */
+.optq{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.optq-b{justify-content:center;text-align:center;min-height:52px;font-weight:700}
+.optq-b .opt-t{font-size:15px;letter-spacing:.5px}
+.optq-b:active{transform:scale(.97)}
+.optq-b.stale{opacity:.32;border-color:var(--line);background:rgba(18,26,20,.5)}
+.optq-b.stale .opt-t{text-decoration:line-through}
+
+/* ---------------- 键盘避让（visualViewport 触发 html.kb-open） ---------------- */
+@media (max-width:560px){
+  .kb-open #arena{height:17dvh;min-height:120px}
+  .kb-open .fig{width:23%}
+  .kb-open .arena-strip{display:none}
+  .kb-open .hud-stats{display:none}
+  .kb-open .q-word{font-size:20px}
+  .kb-open .optq{grid-template-columns:1fr 1fr;gap:7px}
+  .kb-open .optq-b{min-height:46px}
+  .kb-open .skills{display:none}
+  .kb-open .battle-foot{display:none}
+  .kb-open #stage{padding-bottom:6px}
+}
+/* 横屏矮屏：键盘几乎占满半屏，直接隐藏场景区，保题目+输入+选项 */
+@media (orientation:landscape) and (max-height:560px){
+  .kb-open #arena{display:none}
+  .kb-open .battle-grid{grid-template-columns:1fr 1fr!important;gap:10px}
+  .kb-open .optq{grid-template-columns:repeat(2,1fr);gap:6px}
+  .kb-open .optq-b{min-height:42px}
+  .kb-open .opt{min-height:40px;padding:8px 10px}
+  .kb-open .skills{display:none}
+  .kb-open .battle-foot{display:none}
+}
+
+
+/* ============ 横屏 / 矮屏手机适配 ============ */
+@media (orientation:landscape) and (max-height:560px){
+  /* 顶栏与底栏压缩高度 */
+  #top{height:44px;gap:8px;padding:0 10px;padding-left:calc(10px + env(safe-area-inset-left));padding-right:calc(10px + env(safe-area-inset-right))}
+  .brand-mark{width:24px;height:24px}.brand-name{font-size:14px}
+  .nav-btn{padding:6px 10px;font-size:12.5px;min-height:32px}
+  .tbtn{padding:4px 8px;font-size:11px;min-height:30px}
+  .wrap{padding:10px 14px 14px;padding-left:calc(14px + env(safe-area-inset-left));padding-right:calc(14px + env(safe-area-inset-right))}
+  .page-title{font-size:19px;margin:6px 0 0}
+  .page-sub{font-size:12px}
+  #dock{padding:6px 12px calc(6px + env(safe-area-inset-bottom));gap:8px}
+  .dock-card{padding:6px 10px}
+  .dock-hint>div:first-child{width:38px!important;height:38px!important}
+  .hint-text{font-size:12.5px}
+  .btn-go{min-height:40px;font-size:14px}
+  #foot{padding:3px 12px;font-size:10.5px}
+  #toasts{top:52px}
+  .toast{font-size:12.5px}
+  .dialog{max-height:86dvh;padding:16px 18px!important}
+  .close-x{width:38px;height:38px}
+  /* 干员页：保持 列表 / 立绘 / 技能 三栏，列表限高滚动 */
+  .ops-grid{grid-template-columns:216px minmax(0,1fr)!important;gap:10px}
+  .ops-grid>.list{max-height:56dvh;overflow:auto}
+  .list-row{padding:8px 10px;gap:8px}
+  .op-av,.op-av svg{width:38px;height:38px}
+  .op-n{font-size:14px}.op-r{font-size:11px}
+  .op-stage{min-height:240px!important}
+  .op-stage .btn{min-height:38px;padding:8px 12px}
+  /* 战斗页：场景与题目左右分栏，恢复键盘操作提示 */
+  .battle-grid{grid-template-columns:minmax(0,1.05fr) minmax(320px,.95fr)!important;gap:12px}
+  .kb-hint{display:inline!important}.tt-hint{display:none!important}
+  #arena{height:min(48vh,300px);min-height:200px}
+  .fig{width:24%}
+  .battle-h1{font-size:17px!important}
+  .q-word{font-size:22px}
+  .q-mean{font-size:13px}
+  #type{padding:9px 12px;min-height:42px;font-size:16px}
+  .input-fire-btn{min-height:44px;min-width:84px}
+  .skills{grid-template-columns:repeat(4,1fr);gap:8px}
+  .skill{min-height:52px;padding:7px 8px}
+  .skill-n{font-size:12.5px}
+  .opt{min-height:44px;padding:10px 12px}
+  .btn{min-height:40px;padding:8px 13px}
+  .tab{min-height:38px;padding:8px 10px;font-size:13px}
+  .mode{min-height:110px;padding:12px}
+  .mode-fig{width:84px}
+  .stage{width:calc(20% - 8px)}
+  .res-grid{grid-template-columns:repeat(2,1fr)!important}
+  .review-row{flex-wrap:nowrap}
+  .review-row .w-ph{display:block}
+  .curve{height:110px}
+}
+/* 大屏横屏（平板/桌面宽屏）：立绘更高，三栏与四项统计展开 */
+@media (orientation:landscape) and (min-width:900px){
+  #arena{height:min(54vh,360px)}
+  .ops-grid{grid-template-columns:240px minmax(0,1fr) 300px!important}
+  .op-stage{min-height:320px!important}
+  .res-grid{grid-template-columns:repeat(4,1fr)!important}
+  .dialog{width:min(860px,92vw)!important}
+}
+
 </style>
 </head>
 <body>
@@ -571,7 +691,8 @@ const DEFAULT = {
   gacha: { count: 0, pity: 0 },
   expedition: {},                                 // stageId -> {stars,best}
   boss: { wins: 0, best: 0, cleared: false },
-  settings: { sfx: true, bgm: false, tts: true, fx: "std", voiceRate: 0.95 },
+  settings: { sfx: true, bgm: false, tts: true, fx: "std", voiceRate: 0.95, voice: "" },
+  tasks: { day: "", claimed: [] },                       // 任务中心：每日领取记录
   log: {},                                        // dayKey -> count 热力图
   stats: { rounds: 0, words: 0, recall: 0, answered: 0, correct: 0, maxCombo: 0 },
   lastSeen: 0
@@ -591,8 +712,9 @@ function rollDay() {
   const k = dayKey();
   if (S.today.key !== k) {
     if (S.today.key && S.today.done >= S.plan.daily) { /* 昨日已打卡 */ }
-    S.today = { key: k, learned: [], review: [], done: 0 };
+    S.today = { key: k, learned: [], review: [], done: 0, rounds: 0 };
   }
+  if (!S.tasks || S.tasks.day !== k) S.tasks = { day: k, claimed: [] };
 }
 function exportJSON() { return JSON.stringify(S, null, 1); }
 function importJSON(txt) {
@@ -831,6 +953,10 @@ const sfx = (function () {
 let voiceCache = null;
 function enVoice() {
   if (!global.speechSynthesis) return null;
+  if (S && S.settings.voice) {
+    const m = speechSynthesis.getVoices().find(v => v.name === S.settings.voice);
+    if (m) return m;
+  }
   if (voiceCache !== null) return voiceCache;
   const vs = speechSynthesis.getVoices();
   voiceCache = vs.find(v => /^en[-_]US/i.test(v.lang) && /female|samantha|zira|aria|jenny/i.test(v.name))
@@ -859,6 +985,7 @@ const PAL = {
   huazhua: { suit: "#1f2b2b", armor: "#2f5a55", accent: "#4fd6b8", skin: "#c99a78", helm: "#14201f", visor: "#6ff0d0" },
   fengyi: { suit: "#2d2f26", armor: "#5d6b3a", accent: "#b7d15a", skin: "#d8ab84", helm: "#20221a", visor: "#e8f08a" },
   weilong: { suit: "#1a1f26", armor: "#3b4654", accent: "#8fb4d9", skin: "#cfa882", helm: "#10141a", visor: "#5affc0" },
+  yehuo: { suit: "#33261f", armor: "#8a3b24", accent: "#ff8c42", skin: "#e3b58c", helm: "#241a14", visor: "#ffd27a" },
   enemy: { suit: "#2a2126", armor: "#4a3038", accent: "#c05a4a", skin: "#b98d6d", helm: "#1a1417", visor: "#ff6a4a" },
   boss: { suit: "#242c3a", armor: "#3d4a63", accent: "#e8a33d", skin: "#d6a882", helm: "#1b2230", visor: "#ffd27a" }
 };
@@ -1006,12 +1133,13 @@ function operatorAvatar(key) {
   <path d="M24 46h12v2H24zM24 50h12v2H24z" fill="${p.accent}"/></svg>`;
 }
 const OPERATORS = [
-  { id: "honglang", name: "赤狼", en: "D-WOLF", role: "突击", cost: 0, skill: { k: "Q", name: "强化射击", cost: 30, desc: "下一次命中伤害 ×2.2，并立即清空当前输入。" }, ult: { k: "C", name: "集中火力", cost: 100, desc: "短语大招：连续拼写三个单词，命中造成 260 伤害并回复 20 生命。" } },
+  { id: "honglang", name: "红狼", en: "D-WOLF", role: "突击", cost: 0, skill: { k: "Q", name: "强化射击", cost: 30, desc: "下一次命中伤害 ×2.2，并立即清空当前输入。" }, ult: { k: "C", name: "集中火力", cost: 100, desc: "短语大招：连续拼写三个单词，命中造成 260 伤害并回复 20 生命。" } },
   { id: "muyangren", name: "牧羊人", en: "SHEPHERD", role: "工程", cost: 60, skill: { k: "E", name: "装甲掩护", cost: 20, desc: "获得 40 点词汇护甲，抵挡下一次错答扣血。" }, ult: { k: "C", name: "群体补给", cost: 100, desc: "短语大招：连续拼写三个单词，命中造成 220 伤害并回复 30 生命。" } },
   { id: "luna", name: "露娜", en: "LUNA", role: "侦察", cost: 180, skill: { k: "Q", name: "弱点标记", cost: 30, desc: "揭示答案首字母与长度，命中伤害 +40%。" }, ult: { k: "C", name: "月影狙击", cost: 100, desc: "短语大招：连续拼写三个单词，命中造成 300 伤害。" } },
   { id: "huazhua", name: "骇爪", en: "HAZCLAW", role: "侦察", cost: 300, skill: { k: "E", name: "干扰脉冲", cost: 20, desc: "延长敌袭倒计时 8 秒，并冻结敌方增援一次。" }, ult: { k: "C", name: "数据洪泛", cost: 100, desc: "短语大招：连续拼写三个单词，命中造成 240 伤害并 +30 能量。" } },
   { id: "fengyi", name: "蜂医", en: "MEDIC-B", role: "支援", cost: 240, skill: { k: "Q", name: "应急处理", cost: 30, desc: "回复 25 生命，并把当前错词加入巩固队列。" }, ult: { k: "C", name: "战地复苏", cost: 100, desc: "短语大招：连续拼写三个单词，命中造成 200 伤害并回复 45 生命。" } },
-  { id: "weilong", name: "威龙", en: "VYRON", role: "突击", cost: 360, skill: { k: "Z", name: "动力突击", cost: 0, desc: "被动：每次普通命中额外 +4 能量；主动补充 40 能量（满能量时不可用）。" }, ult: { k: "C", name: "龙破突击", cost: 100, desc: "短语大招：连续拼写三个单词，命中造成 320 伤害。" } }
+  { id: "weilong", name: "威龙", en: "VYRON", role: "突击", cost: 360, skill: { k: "Z", name: "动力突击", cost: 0, desc: "被动：每次普通命中额外 +4 能量；主动补充 40 能量（满能量时不可用）。" }, ult: { k: "C", name: "龙破突击", cost: 100, desc: "短语大招：连续拼写三个单词，命中造成 320 伤害。" } },
+  { id: "yehuo", name: "野火", en: "MARTELO", role: "突击", cost: 420, skill: { k: "Q", name: "燃线齐射", cost: 30, desc: "为接下来 3 次命中附加燃灼，每次额外造成 20 伤害。" }, ult: { k: "C", name: "焦土风暴", cost: 100, desc: "短语大招：连续拼写三个单词，命中造成 340 伤害并回复 15 生命。" } }
 ];
 const opById = id => OPERATORS.find(o => o.id === id) || OPERATORS[0];
 
@@ -1066,7 +1194,7 @@ window.App = { go, render, route: () => route, sel };
 /* ---------------- 顶栏 / 底栏 ---------------- */
 const NAVS = [
   ["base", "行动基地"], ["study", "学习中心"], ["repo", "词汇仓库"],
-  ["ops", "特战干员"], ["gear", "战备配置"], ["map", "远征战场"]
+  ["ops", "特战干员"], ["gear", "战备配置"], ["task", "任务中心"]
 ];
 function topbar() {
   const st = S().settings;
@@ -1074,7 +1202,8 @@ function topbar() {
     <div class="brand">${C.brandMark()}<span class="brand-name">词锋行动</span><span class="brand-dot"></span></div>
     <nav>${NAVS.map(([id, t]) => `<button class="nav-btn ${route === id ? "on" : ""}" data-nav="${id}">${t}</button>`).join("")}</nav>
     <div class="top-right">
-      <button class="tbtn" data-act="voice">语音：${st.tts ? "开" : "关"}</button>
+      <button class="tbtn" data-act="version">版本更新</button>
+      <button class="tbtn" data-act="voicelib">语音库</button>
       <button class="tbtn sel" data-act="sfxmenu">声音设置 ▾</button>
       <button class="tbtn sel" data-act="fxmenu">动效：${st.fx === "std" ? "标准" : st.fx === "lite" ? "精简" : "关闭"}</button>
     </div>
@@ -1104,7 +1233,7 @@ function dockbar() {
     <div class="dock-card dock-hint">
       <div style="width:56px;height:56px;flex:none;border:1px solid var(--line2);overflow:hidden;background:#0b110d">${C.instructorFace()}</div>
       <div style="flex:1;min-width:0">
-        <div class="hint-name">战术教官 · 待命</div>
+        <div class="hint-name">英语总监 · 待命</div>
         <div class="hint-text">${hintText()}</div>
       </div>
       <div class="hint-sub mono">${s.settings.tts ? "🔊 语音播报" : "🔇 语音关闭"}</div>
@@ -1135,6 +1264,7 @@ function hintText() {
   if (route === "map") return "选择远征关卡，查看奖励后开始。";
   if (route === "repo") return "查看错词与收藏，安排巩固复习。";
   if (route === "gear") return "调整计划、导入词书或备份存档。";
+  if (route === "task") return "完成每日任务，领取哈弗币奖励。";
   if (route === "base") return "整备干员与装备，查看成长档案。";
   const due = C.dueCount(C.activeRows());
   if (due > 0) return `有 ${due} 个单词到期复习，先清掉再学新词。`;
@@ -1146,9 +1276,9 @@ function hintText() {
 function vHome() {
   const s = S(), due = C.dueCount(C.activeRows());
   const modes = [
-    { id: "study", t: "词汇行动", sub: "四级 · 六级 · 考研", cls: "on", fig: "honglang", scene: "dam", badge: "已选择" },
+    { id: "study", t: "词汇行动", sub: "中高考 · 四六级 · 考研 · 雅思", cls: "on", fig: "honglang", scene: "dam", badge: "已选择" },
     { id: "map", t: "远征战场", sub: "四大战区 / 十二关远征", fig: "weilong", scene: "space" },
-    { id: "boss", t: "战术教官试炼", sub: "100 词 / 5,000 血量", fig: "instructor", scene: "garage" },
+    { id: "boss", t: "英语总监", sub: "三档挑战 / 200 币起", fig: "instructor", scene: "garage" },
     { id: "mem", t: "记忆训练", sub: "到期复习 / 薄弱词", fig: "luna", scene: "valley", tag: due ? due + " 词到期" : "" },
     { id: "revenge", t: "错题复仇局", sub: "错词组成专属挑战", fig: "huazhua", scene: "city", tag: Object.keys(s.wrong).length ? Object.keys(s.wrong).length + " 词待复仇" : "" },
     { id: "base", t: "行动基地", sub: "干员 / 装备 / 档案", fig: "fengyi", scene: "hall" }
@@ -1180,14 +1310,59 @@ function miniCard(t, n, sub, tag, ok) {
 }
 function modeCard(m, small) {
   const fig = m.fig === "instructor" ? C.instructor("idle") : C.soldier(m.fig, "idle");
-  return `<div class="mode ${m.cls || ""}" data-go="${m.id}">
+  return `<div class="mode ${m.cls || ""}${small ? " mode-sm" : ""}" data-go="${m.id}">
     ${m.badge ? `<span class="mode-badge pill">${m.badge}</span>` : ""}
     <div class="mode-bg">${C.sceneBg(m.scene)}</div>
-    ${small ? "" : `<div class="mode-fig">${fig}</div>`}
+    <div class="mode-fig${small ? " sm" : ""}">${fig}</div>
     <div class="mode-body">
-      <div class="mode-title">${m.t}</div>
+      <div class="mode-title${small ? " sm" : ""}">${m.t}</div>
       <div class="mode-sub ${m.tag ? "" : "g"}">${m.sub}${m.tag ? ` · <b>${m.tag}</b>` : ""}</div>
     </div></div>`;
+}
+
+/* ---------------- 任务中心 ---------------- */
+function taskDefs() {
+  const s = S();
+  return [
+    { id: "words", t: "今日学习 20 个单词", d: `已学 ${s.today.done} / ${s.plan.daily} 词`, ok: s.today.done >= s.plan.daily, coin: 40 },
+    { id: "rounds", t: "完成 3 轮行动", d: `今日完成 ${s.today.rounds || 0} / 3 轮`, ok: (s.today.rounds || 0) >= 3, coin: 30 },
+    { id: "combo", t: "单轮连击达到 ×10", d: `历史最高 ×${s.stats.maxCombo}`, ok: s.stats.maxCombo >= 10, coin: 30 },
+    { id: "review", t: "清空到期复习", d: `当前到期 ${C.dueCount(C.activeRows())} 词`, ok: C.dueCount(C.activeRows()) === 0 && Object.keys(s.cards).length > 0, coin: 50 },
+    { id: "gacha", t: "招募一次干员", d: `累计招募 ${s.gacha.count} 次`, ok: s.gacha.count > 0, coin: 20 },
+    { id: "streak", t: "连续打卡 3 天", d: `当前连续 ${s.streak.cur} 天`, ok: s.streak.cur >= 3, coin: 60 }
+  ];
+}
+function vTask() {
+  const s = S(), defs = taskDefs();
+  const claimed = s.tasks && s.tasks.day === C.dayKey() ? s.tasks.claimed : [];
+  const doneN = defs.filter(t => t.ok).length;
+  return `<div class="wrap">
+    <div class="row between center mt16 wrap2 gap12">
+      <div><h1 class="page-title">任务中心</h1><p class="page-sub mt6">完成每日任务领取哈弗币 · 每天 0 点刷新</p></div>
+      <div class="panel" style="padding:9px 18px;display:flex;gap:10px;align-items:center"><span class="dim">哈弗币</span>${C.coinSvg("big-coin")}<b class="mono" style="font-size:19px">${fmt(s.coin)}</b></div>
+    </div>
+    <div class="panel brk mt16" style="padding:16px 18px">
+      <div class="row between center"><span class="h3">今日任务 ${doneN} / ${defs.length}</span><span class="dim3 mono">奖励实时结算到哈弗币</span></div>
+      <div class="bar mt12"><i style="width:${doneN / defs.length * 100}%"></i></div>
+    </div>
+    <div class="col gap12 mt16">
+      ${defs.map(t => {
+        const got = claimed.includes(t.id);
+        return `<div class="panel task-row ${t.ok ? "fin" : ""}" style="padding:16px 18px">
+          <div style="flex:1;min-width:0">
+            <div class="row center gap10"><span class="h3" style="font-size:17px">${t.t}</span>${t.ok ? '<span class="tag on">已完成</span>' : ""}</div>
+            <div class="dim mt4" style="font-size:13px">${esc(t.d)}</div>
+          </div>
+          <div class="row center gap12" style="flex:none">
+            <span class="row center gap6 mono">${C.coinSvg()}<b>${t.coin}</b></span>
+            ${got ? `<span class="dim3 mono">已领取</span>`
+              : t.ok ? `<button class="btn go" data-act="claimTask" data-task="${t.id}">领取</button>`
+              : `<button class="btn" disabled>未完成</button>`}
+          </div></div>`;
+      }).join("")}
+    </div>
+    <p class="dim3 mt16" style="font-size:12px">任务进度来自本机学习记录，离线同样有效；领取后当日不可重复领取。</p>
+  </div>`;
 }
 
 /* ---------------- 行动基地 ---------------- */
@@ -1231,7 +1406,7 @@ function vBase() {
           <div class="grid3 mt12">
             ${statBox("学习等级", "Lv." + String(s.level).padStart(2, "0"))}${statBox("已掌握", fmt(mastered))}${statBox("学习中", fmt(learning))}
             ${statBox("累计答题", fmt(s.stats.answered))}${statBox("正确率", (s.stats.answered ? Math.round(s.stats.correct / s.stats.answered * 100) : 0) + "%")}${statBox("最高连击", "×" + s.stats.maxCombo)}
-            ${statBox("远征通关", Object.keys(s.expedition).length + " / 12")}${statBox("教官试炼", s.boss.wins + " 胜")}${statBox("连续打卡", s.streak.cur + " 天")}
+            ${statBox("远征通关", Object.keys(s.expedition).length + " / 12")}${statBox("英语总监", s.boss.wins + " 胜")}${statBox("连续打卡", s.streak.cur + " 天")}
           </div>
         </div>
       </div>
@@ -1450,7 +1625,7 @@ function vOps() {
           return `<div class="list-row ${id === o.id ? "on" : ""}" data-op="${o.id}" style="cursor:pointer">
             <div class="op-av">${C.operatorAvatar(o.id)}</div>
             <div style="flex:1;min-width:0"><div class="op-n" style="font-size:16px">${o.name}</div><div class="op-r">${o.role}</div></div>
-            ${has ? `<span class="acc mono" style="font-size:12px">${s.ops.active === o.id ? "出战" : "已解锁"}</span>` : `<span class="op-cost">${C.coinSvg()} ${o.cost}</span>`}
+            ${has ? `<span class="acc mono" style="font-size:12px">${s.ops.active === o.id ? "出战" : "已解锁"}</span>` : o.id === "yehuo" ? `<span class="op-cost mono" style="font-size:11px">保底候选</span>` : `<span class="op-cost">${C.coinSvg()} ${o.cost}</span>`}
           </div>`;
         }).join("")}
         <div style="padding:12px"><button class="btn" style="width:100%" data-act="gacha">招募 · 30 哈弗币/抽</button></div>
@@ -1462,6 +1637,7 @@ function vOps() {
           <div class="acc mono">${c.role} / ${s.ops.active === id ? "当前出战" : own ? "已解锁" : "未解锁"}</div>
           <div style="font-size:40px;font-weight:800;color:#fff;letter-spacing:3px;line-height:1.1">${c.name}</div>
           <div class="mono dim3">${c.en} · 进阶 Lv.${lv} · 熟练度 ${mas}/10</div>
+          ${id === "yehuo" ? `<div class="acc" style="font-size:12px;margin-top:4px">获取方式 / 干员卡池随机招募</div>` : ""}
         </div>
         ${own ? `<div style="position:absolute;right:20px;bottom:18px;z-index:3" class="row gap12">
           <button class="btn" data-act="opIdle">入场动作</button><button class="btn" data-act="opSkill">演示技能</button></div>` : ""}
@@ -1476,7 +1652,7 @@ function vOps() {
           <p class="mt12" style="color:var(--txt)">${esc(sk.desc)}</p>
           <div class="hr"></div>
           <p class="dim" style="font-size:13px">${tab === "tactic" ? "技能消耗能量，能量由每次正确拼写与独立回忆积累。" : "满能量触发，整句拼写命中造成大量伤害。"}</p>
-          <p class="warn mt12" style="font-size:13px">教官试炼中，攻击威力转为压制。</p>
+          <p class="warn mt12" style="font-size:13px">英语总监挑战中，攻击威力转为压制。</p>
           <div class="dim3 mt12 mono" style="font-size:12px">进阶 R1 / 熟练度 ${mas >= 5 ? "已达成" : "需 5"}</div>
         </div>
         <div class="panel" style="padding:14px 16px">
@@ -1519,7 +1695,7 @@ function vGear() {
             <div class="row gap8 mt6 wrap2">${[10, 20, 30, 50, 100].map(n => `<button class="btn ${s.plan.daily === n ? "on" : ""}" data-daily="${n}">${n} 词</button>`).join("")}</div></div>
           <div class="mt16"><div class="dim">出题范围</div>
             <div class="row gap8 mt6 wrap2">${[["all", "全部词汇"], ["basic", "只练基础（词频前 2,000）"], ["skip", "跳过基础"]].map(([k, t]) => `<button class="btn ${s.plan.filter === k ? "on" : ""}" data-filter="${k}">${t}</button>`).join("")}</div>
-            <p class="dim3 mt6" style="font-size:12px">筛选适用于今日计划、自主练习和教官试炼；百词挑战需要至少 100 个不同词条。</p></div>
+            <p class="dim3 mt6" style="font-size:12px">筛选适用于今日计划、自主练习和英语总监挑战；挑战词数随档位为 50 / 100 / 150。</p></div>
           <div class="mt16"><div class="dim">训练模式</div>
             <div class="row gap8 mt6">${[["spell", "拼写单词"], ["en2cn", "看词选义"], ["cn2en", "看义选词"]].map(([k, t]) => `<button class="btn ${s.mode === k ? "on" : ""}" data-mode="${k}">${t}</button>`).join("")}</div></div>
         </div>
@@ -1678,7 +1854,7 @@ function avgDiff() { const a = Object.values(S().cards).filter(c => c.d); return
 function render() {
   const stage = $("#stage");
   if (!stage) return;
-  const V = { home: vHome, base: vBase, study: vStudy, repo: vRepo, ops: vOps, gear: vGear, map: vMap, rank: vRank };
+  const V = { home: vHome, base: vBase, study: vStudy, repo: vRepo, ops: vOps, gear: vGear, map: vMap, rank: vRank, task: vTask };
   if (route === "battle") { stage.scrollTop = 0; $("#dock") && ($("#dock").outerHTML = dockbar()); document.dispatchEvent(new Event("app:render")); return; }
   const fn = V[route] || vHome;
   stage.innerHTML = fn();
@@ -1695,7 +1871,7 @@ function refreshChrome() {
   const d = $("#dock"); if (d) d.outerHTML = dockbar();
   const f = $("#foot"); if (f) f.outerHTML = footbar();
 }
-window.Views = { mount, render, refreshChrome, go, route: () => route, ZONES, stageId, vCurve, sel, ctaFor };
+window.Views = { mount, render, refreshChrome, go, route: () => route, ZONES, stageId, vCurve, sel, ctaFor, taskDefs };
 })();
 
 </script>
@@ -1722,25 +1898,28 @@ function cfg() {
     const z = V.ZONES.find(x => x.id === zid), st = z.stages.find(x => x.n === +n);
     return { hp: st.hp, words: st.words, waves: st.words > 20 ? 3 : 2, xpWord: 6 + st.n, firstCoin: st.first, raid: 22 - Math.min(8, st.n * 0.4) };
   }
-  if (B.kind === "boss") return { hp: 5000, words: 100, waves: 6, xpWord: 12, firstCoin: 300, raid: 26 };
+  if (B.kind === "boss") {
+    const t = clamp(B.tier || 2, 1, 3);
+    return { hp: [0, 2500, 5000, 8000][t], words: [0, 50, 100, 150][t], waves: [0, 4, 6, 8][t], xpWord: 12, firstCoin: [0, 600, 1200, 2400][t], raid: 26 };
+  }
   if (B.kind === "mem") return { hp: 900, words: Math.max(10, s.plan.per), waves: 2, xpWord: 8, firstCoin: 0, raid: 24 };
   if (B.kind === "revenge") return { hp: 1200, words: B.rows.length, waves: 3, xpWord: 10, firstCoin: 40, raid: 22 };
   return { hp: 60 * Math.max(5, s.plan.per), words: B.rows.length, waves: 2, xpWord: 6, firstCoin: 0, raid: 20 + s.plan.per };
 }
-function enemyKind(i) { return ["enemy", "enemy", "luna", "weilong", "muyangren", "huazhua", "fengyi"][i % 7]; }
+function enemyKind(i) { return ["enemy", "enemy", "luna", "weilong", "muyangren", "huazhua", "fengyi", "yehuo"][i % 8]; }
 
 /* ---------------- 开始 ---------------- */
 function start(kind, opts) {
   const s = C.S; opts = opts || {};
   B = {
-    kind, stageId: opts.stage || null, rows: opts.rows || [], idx: 0, phase: "learn",
+    kind, stageId: opts.stage || null, tier: opts.tier || 2, rows: opts.rows || [], idx: 0, phase: "learn",
     hpMax: 0, hp: 0, armor: 0, energy: 0, combo: 0, maxCombo: 0,
     playerHp: 140 + C.opBonus(s.ops.active).hp, playerHpMax: 140 + C.opBonus(s.ops.active).hp,
     correct: 0, wrong: 0, recallOk: 0, recallNeed: 0, recallTotal: 0, recallMiss: 0,
     reinforce: 0, waves: 2, waveLeft: 0, raidT: 0, raidMax: 20,
     hint: 0, revealed: false, marked: false, burst: false, ult: null, ultStep: 0, ultQueue: [],
     log: [], coinEarn: 0, xpEarn: 0, over: false, paused: false, enemyAnim: "idle",
-    newCount: 0, reviewCount: 0, freeze: 0, zUnlock: 0, anim: false
+    newCount: 0, reviewCount: 0, freeze: 0, zUnlock: 0, burn: 0, anim: false
   };
   const cf = cfg();
   B.hpMax = cf.hp; B.hp = cf.hp; B.waves = cf.waves; B.waveLeft = cf.waves;
@@ -1771,6 +1950,24 @@ function startTimer() {
 }
 function stopTimer() { if (timer) { clearInterval(timer); timer = null; } }
 
+/* ---------------- 键盘避让（手机端） ---------------- */
+(function kbWatch() {
+  if (typeof window === "undefined" || !window.visualViewport) return;
+  const vv = window.visualViewport;
+  let raf = 0;
+  function sync() {
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => {
+      const open = window.innerHeight - vv.height > 140;
+      document.documentElement.classList.toggle("kb-open", open);
+      const el = document.activeElement;
+      if (open && el && el.id === "type") { try { el.scrollIntoView({ block: "center" }); } catch (x) {} }
+    });
+  }
+  vv.addEventListener("resize", sync);
+  vv.addEventListener("scroll", sync);
+})();
+
 /* ---------------- 出题 ---------------- */
 function cur() { return B && B.ult && B.ultTarget ? B.ultTarget : (B ? B.rows[B.idx] : null); }
 function nextWord(first) {
@@ -1778,13 +1975,14 @@ function nextWord(first) {
   if (B.ult) { nextUlt(); return; }
   if (B.idx >= B.rows.length) { finish(); return; }
   B.phase = B.reviewMode ? "recall" : "learn";
-  B.hint = 0; B.revealed = false; B.opts = null; B.picked = null;
+  B.hint = 0; B.revealed = false; B.opts = null; B.picked = null; B.qopts = null; B.qpick = null; B.qbad = [];
   if (mode() !== "spell") { const rr = cur(); if (rr) buildOpts(rr); }
-  if (!first) { const el = $("#type"); if (el) { el.value = ""; el.focus(); } }
+  else if (C.touch) { const rr = cur(); if (rr) buildSpellOpts(rr); }
+  if (!first) { const el = $("#type"); if (el) { el.value = ""; if (!C.touch) el.focus(); } }
   draw();
   const r = cur();
   if (r && C.S.settings.tts && B.phase === "learn") C.speak(r.w);
-  const inp = $("#type"); if (inp && !B.reviewMode) setTimeout(() => inp.focus(), 30);
+  const inp = $("#type"); if (inp && !B.reviewMode && !C.touch) setTimeout(() => inp.focus(), 30);
 }
 function mode() {
   const s = C.S;
@@ -1800,7 +1998,7 @@ function draw() {
   const s = C.S, op = C.opById(s.ops.active), cf = cfg();
   const m = B.ult ? "spell" : mode();
   const r = cur();
-  const title = B.kind === "boss" ? "教官试炼 / 战术教官 · 百词挑战"
+  const title = B.kind === "boss" ? "英语总监 / " + B.rows.length + " 词挑战"
     : B.kind === "revenge" ? "错题复仇局 / 只打曾经击败你的词"
     : B.kind === "exp" ? "远征行动 / " + (V.ZONES.find(z => z.id === B.stageId.split("-")[0]) || {}).name + " · 第 " + B.stageId.split("-")[1] + " 关"
     : B.kind === "mem" ? "记忆训练 / 到期复习与薄弱词"
@@ -1815,12 +2013,14 @@ function draw() {
       <div class="row gap12 center">
         <button class="btn" data-b="pause">${B.paused ? "继续" : "暂停"}</button>
         <button class="btn" data-b="book">词书</button>
-        <div class="raidbox" id="raidBox"><span class="dim">${B.kind === "boss" ? "教官蓄力" : "敌袭倒计时"}</span><b class="mono" id="raidNum">00.0s</b></div>
+        <div class="raidbox" id="raidBox"><span class="dim">${B.kind === "boss" ? "总监蓄力" : "敌袭倒计时"}</span><b class="mono" id="raidNum">00.0s</b></div>
       </div>
     </div>
 
-    <div id="arena" class="mt16">
+    <div id="arena" class="mt16 ${B.burst ? "burst" : ""}">
       <div class="arena-bg">${C.sceneBg(B.kind === "exp" ? expScene() : B.kind === "boss" ? "garage" : "dam")}</div>
+      ${B.combo >= 2 ? `<div class="combo-chip ${B.burst ? "hot" : ""}">连击 ×${B.combo}</div>` : ""}
+      ${B.burst ? `<div class="burst-chip">BURST MODE · 爆发模式</div>` : ""}
       <div class="hud l"><div class="hud-name">${op.name} <span class="hud-role">/ ${op.role}</span></div>
         <div class="hpbar"><i style="width:${clamp(B.playerHp / B.playerHpMax * 100, 0, 100)}%"></i></div>
         <div class="hud-stats"><span>HP ${Math.max(0, Math.round(B.playerHp))}</span><span>ARM ${Math.round(B.armor)}</span><span>能量 ${Math.round(B.energy)}/100</span></div></div>
@@ -1843,14 +2043,14 @@ function draw() {
       <div class="row between center wrap2 gap12">
         <div class="row center gap14" style="min-width:0">
           <div style="width:48px;height:48px;flex:none;border:1px solid var(--line2);overflow:hidden;background:#0b110d">${C.instructorFace()}</div>
-          <div style="min-width:0"><div class="hint-name">${B.kind === "boss" ? "战术教官" : "战术教官"}</div>
+          <div style="min-width:0"><div class="hint-name">${B.kind === "boss" ? "英语总监" : "英语总监"}</div>
             <div id="sayLine" style="font-size:19px;color:#fff;font-weight:600;line-height:1.3">${esc(B.say || "继续。")}</div></div>
         </div>
         <div class="row gap12 center dim mono"><span>${C.opById(s.ops.active).skill.name}</span><span class="dim3">连击 ×${B.combo}</span>
           <button class="vbtn" data-b="say">🔊 重播读音</button></div>
       </div>
     </div>
-    <div class="row between center mt12 dim3 mono" style="font-size:12px">
+    <div class="row between center mt12 dim3 mono battle-foot" style="font-size:12px">
       <span>词锋行动 · ${esc(C.bookName())} · ${B.rows.length} 词</span>
       <span class="kb-hint">1-4 技能 · Enter 开火 · <b>Esc</b> 暂停/返回 · <b>F11</b> 全屏</span>
       <span class="tt-hint">点技能卡释放 · 输入后点开火</span>
@@ -1860,12 +2060,12 @@ function draw() {
   bindInput();
 }
 function expScene() { const z = B.stageId.split("-")[0]; return { z1: "valley", z2: "city", z3: "space", z4: "hall" }[z] || "dam"; }
-function phaseOfBoss() { return clamp(Math.ceil((B.correct + 1) / 25), 1, 4); }
+function phaseOfBoss() { return clamp(Math.ceil((B.correct + 1) / Math.max(1, B.rows.length / 4)), 1, 4); }
 function bossPanel() {
   const ph = phaseOfBoss();
   const act = ["点名射击", "弹幕压制", "强制听写", "终极审判"][ph - 1];
   return `<div class="boss-panel">
-    <div class="row between center"><b class="bp-name">战术教官</b><span class="bp-act mono">阶段 ${ph} / ${act}</span></div>
+    <div class="row between center"><b class="bp-name">英语总监</b><span class="bp-act mono">阶段 ${ph} / ${act}</span></div>
     <div class="bp-hp"><i style="width:${clamp(B.hp / B.hpMax * 100, 0, 100)}%"></i><span class="mono">${Math.max(0, Math.round(B.hp))} / ${fmt(B.hpMax)}</span></div>
     <div class="row between center mt6"><span class="mono dim">词汇护甲 ${100 - (ph - 1) * 10} 层</span><span class="mono dim">击破 ${B.correct} / ${B.rows.length}</span></div>
   </div>`;
@@ -1913,13 +2113,21 @@ function choiceCard(r) {
   </div>`;
 }
 function inputCard(op) {
+  const q = (C.touch && B.qopts && !B.ult) ? `<div class="optq mt12">${B.qopts.map((o, i) => {
+    let cls = "";
+    if ((B.qbad || []).includes(i)) cls = " stale";
+    if (B.qpick === i) cls = o.correct ? " right" : " wrong";
+    return `<button class="opt optq-b${cls}" data-pick="${i}"><span class="opt-t">${esc(o.w)}</span></button>`;
+  }).join("")}</div>` : "";
   return `<div class="panel brk" style="padding:18px 22px">
     <div class="row between center"><span>输入与技能</span><span class="dim3 mono">连续命中 ${B.combo}</span></div>
     <div class="row gap12 mt12">
       <input id="type" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"
-        placeholder="${B.reviewMode ? "拼出英文 · 回车开火" : (C.touch ? "输入英文 · 回车开火" : "输入英文 · Enter 开火 · Tab 技能")}">
+        placeholder="${B.reviewMode ? "拼出英文 · 回车开火" : (C.touch ? "点选下方单词开火 · 或手动输入" : "输入英文 · Enter 开火 · Tab 技能")}">
       <button class="btn go input-fire-btn" style="font-size:19px;padding:0 22px;flex:none" data-b="fire">开火</button>
     </div>
+    ${q}
+    ${(C.touch && B.qopts && (B.qbad || []).length >= 2 && B.qpick == null) ? `<button class="btn mt12" data-b="reveal" style="width:100%">看答案并跳过这词</button>` : ""}
     <div class="row between center mt12"><span class="dim3 mono">能量 ${String(Math.round(B.energy)).padStart(3, "0")} / 100</span><span class="dim3 mono">每四连击触发爆发</span></div>
     <div class="skills mt12">${skillBtns()}</div>
   </div>`;
@@ -1976,10 +2184,22 @@ function answer(i) {
   }
   draw();
 }
+function pickSpell(i) {
+  if (!B || B.over || B.paused || B.anim || B.qpick != null || !B.qopts) return;
+  const r = cur(), o = B.qopts[i];
+  if (!r || !o) return;
+  B.qpick = i;
+  const el = $("#type"); if (el) el.value = o.w;
+  if (o.correct) { hit(r, "spell"); return; }
+  B.qbad = B.qbad || []; B.qbad.push(i);
+  miss(r, "spell", o.w);
+  setTimeout(() => { if (B && !B.over && B.qpick === i) { B.qpick = null; draw(); } }, 1180);
+}
 function hit(r, how, hold) {
   const s = C.S, op = C.opById(s.ops.active), b = C.opBonus(op.id), cf = cfg();
   C.sfx.fire(); C.sfx.hit();
   let dmg = 46 + B.combo * 4 + (op.id === "luna" && B.marked ? 18 : 0);
+  if (B.burn > 0) { dmg += 20; B.burn = Math.max(0, B.burn - 1); }
   if (B.burst) dmg *= 1.8;
   if (B.boost) { dmg *= 2.2; B.boost = false; }
   B.hp = Math.max(0, B.hp - dmg);
@@ -2007,7 +2227,7 @@ function hit(r, how, hold) {
   B.playerAnim = "fire"; B.enemyAnim = "idle";
   draw();
   fx("fire", "left");
-  setTimeout(() => { C.sfx.hit(); fx("hit", "right", dmg); }, 380);
+  setTimeout(() => { C.sfx.hit(); fx("hit", "right", dmg); comboPop(); }, 380);
   setTimeout(() => {
     B.anim = false; B.playerAnim = "idle";
     if (B.hp <= 0) { killEnemy(); }
@@ -2056,7 +2276,7 @@ function miss(r, how, typed, hold) {
       else { B.reviewMode = true; }
       draw();
     } else { draw(); return; }
-    setTimeout(() => { const e2 = $("#type"); if (e2) { e2.classList.remove("err"); e2.focus(); } }, 320);
+    setTimeout(() => { const e2 = $("#type"); if (e2) { e2.classList.remove("err"); if (!C.touch) e2.focus(); } }, 320);
   }, 780);
 }
 function advance() {
@@ -2084,6 +2304,18 @@ function buildOpts(r) {
   }
   const arr = [{ w: r.w, t: r.m, correct: true }].concat(others.map(o => ({ w: o.w, t: o.m, correct: false })));
   B.opts = C.shuffle(arr);
+}
+function buildSpellOpts(r) {
+  const pool = C.activeRows();
+  const others = [];
+  for (let i = 0; i < 60 && others.length < 3; i++) {
+    const o = pool[C.rnd(pool.length)];
+    if (!o || !o.w || o.w.toLowerCase() === r.w.toLowerCase()) continue;
+    if (others.some(x => x.w.toLowerCase() === o.w.toLowerCase())) continue;
+    others.push(o.w);
+  }
+  const arr = [r.w].concat(others);
+  B.qopts = C.shuffle(arr).map(w => ({ w, correct: w.toLowerCase() === r.w.toLowerCase() }));
 }
 /* ---------------- 敌袭 / 增援 ---------------- */
 function raid() {
@@ -2143,6 +2375,7 @@ function useSkill(i) {
   else if (op.id === "huazhua") { B.raidT = B.raidMax; B.freeze += 1; C.sfx.skill(); say("干扰脉冲：敌袭倒计时重置。"); }
   else if (op.id === "fengyi") { B.playerHp = Math.min(B.playerHpMax, B.playerHp + 25); C.sfx.skill(); say("应急处理：生命 +25。"); }
   else if (op.id === "weilong") { if (B.energy >= 100) { C.sfx.err(); return; } B.energy = clamp(B.energy + 40, 0, 100); C.sfx.skill(); say("动力突击：能量 +40。"); }
+  else if (op.id === "yehuo") { B.burn = 3; C.sfx.skill(); fx("fire", "left"); say("燃线齐射：接下来 3 次命中附加灼烧。"); }
   else { B.boost = true; C.sfx.skill(); say("强化射击就绪，下一次命中翻倍。"); }
   draw();
 }
@@ -2170,12 +2403,13 @@ function ultInput(v) {
 }
 function ultDone() {
   B.ult = null; B.ultStep = 0;
-  const dmg = { honglang: 260, muyangren: 220, luna: 300, huazhua: 240, fengyi: 200, weilong: 320 }[C.opById(C.S.ops.active).id] || 240;
+  const dmg = { honglang: 260, muyangren: 220, luna: 300, huazhua: 240, fengyi: 200, weilong: 320, yehuo: 340 }[C.opById(C.S.ops.active).id] || 240;
   B.hp = Math.max(0, B.hp - dmg);
   if (C.S.ops.active === "fengyi") B.playerHp = Math.min(B.playerHpMax, B.playerHp + 45);
   if (C.S.ops.active === "muyangren") B.playerHp = Math.min(B.playerHpMax, B.playerHp + 30);
   if (C.S.ops.active === "honglang") B.playerHp = Math.min(B.playerHpMax, B.playerHp + 20);
   if (C.S.ops.active === "huazhua") B.energy = clamp(B.energy + 30, 0, 100);
+  if (C.S.ops.active === "yehuo") B.playerHp = Math.min(B.playerHpMax, B.playerHp + 15);
   C.sfx.kill(); fx("hit", "right", dmg);
   say("大招命中，造成 " + dmg + " 伤害！");
   if (B.hp <= 0 && B.kind !== "exp") { setTimeout(() => finish(), 500); }
@@ -2183,6 +2417,19 @@ function ultDone() {
   else draw();
 }
 /* ---------------- 特效 ---------------- */
+function comboPop() {
+  if (C.S.settings.fx === "off") return;
+  const box = $("#fx"); if (!box) return;
+  const ar = $("#arena"); if (!ar) return;
+  if (B.combo < 2) return;
+  const lite = C.S.settings.fx === "lite";
+  const o = document.createElement("div");
+  o.className = "combo-pop" + (B.burst ? " hot" : "");
+  o.style.cssText = `left:${ar.clientWidth * 0.16}px;top:${ar.clientHeight * 0.2}px`;
+  o.innerHTML = `×${B.combo}${B.burst ? " 爆发" : ""}`;
+  box.appendChild(o);
+  setTimeout(() => o.remove(), lite ? 700 : 900);
+}
 function fx(kind, side, dmg) {
   if (C.S.settings.fx === "off") return;
   const box = $("#fx"); if (!box) return;
@@ -2191,17 +2438,18 @@ function fx(kind, side, dmg) {
   const lite = C.S.settings.fx === "lite";
   if (kind === "fire") {
     const gx = w * 0.17, gy = h * 0.52;
-    const mz = document.createElement("div"); mz.className = "muzzle";
+    const mz = document.createElement("div"); mz.className = "muzzle" + (B.burst ? " big" : "");
     mz.style.cssText = `left:${gx}px;top:${gy}px`;
     box.appendChild(mz); setTimeout(() => mz.remove(), 240);
-    const n = B.burst && !lite ? 2 : 1;
+    const n = B.burst && !lite ? 3 : lite ? 1 : 2;
     for (let i = 0; i < n; i++) {
-      const b = document.createElement("div"); b.className = "bullet";
-      b.style.cssText = `left:${gx}px;top:${gy + i * 12}px;width:${lite ? 26 : 46}px`;
+      const b = document.createElement("div"); b.className = "bullet" + (B.burst ? " hot" : "");
+      b.style.cssText = `left:${gx}px;top:${gy + (i - (n - 1) / 2) * 12}px;width:${lite ? 26 : 46}px`;
       box.appendChild(b);
       b.animate([{ transform: "translateX(0)", opacity: 1 }, { transform: `translateX(${w * 0.66}px)`, opacity: 1 }, { transform: `translateX(${w * 0.7}px)`, opacity: 0 }],
         { duration: 360, delay: i * 70, easing: "cubic-bezier(.25,.5,.5,1)" }).onfinish = () => b.remove();
     }
+    if (B.burst && !lite) { const fl = document.createElement("div"); fl.className = "flash"; box.appendChild(fl); setTimeout(() => fl.remove(), 200); }
     const L = $("#figL"); if (L) { L.classList.add("fire"); setTimeout(() => L.classList.remove("fire"), 320); }
   } else if (kind === "efire") {
     const gx = w * 0.83, gy = h * 0.5;
@@ -2215,14 +2463,16 @@ function fx(kind, side, dmg) {
       { duration: 360, easing: "cubic-bezier(.25,.5,.5,1)" }).onfinish = () => b.remove();
     const R = $("#figR"); if (R) { R.classList.add("fire"); setTimeout(() => R.classList.remove("fire"), 320); }
   } else if (kind === "hit") {
-    ar.classList.add("shake"); setTimeout(() => ar.classList.remove("shake"), 320);
-    const t = lite ? 1 : 3;
+    ar.classList.add("shake"); if (B.burst) ar.classList.add("shake2");
+    setTimeout(() => { ar.classList.remove("shake"); ar.classList.remove("shake2"); }, 320);
+    const t = (B.burst ? 4 : lite ? 1 : 3);
     for (let i = 0; i < t; i++) {
-      const o = document.createElement("div"); o.className = "boom";
-      o.style.cssText = `left:${w * (side === "right" ? 0.82 : 0.14) - 20}px;top:${h * (0.4 + i * .1)}px`;
+      const o = document.createElement("div"); o.className = "boom" + (B.burst ? " hot" : "");
+      o.style.cssText = `left:${w * (side === "right" ? 0.82 : 0.14) - 20 + (i % 2 ? 14 : -10)}px;top:${h * (0.36 + i * .09)}px`;
       box.appendChild(o); setTimeout(() => o.remove(), 360);
     }
-    if (dmg) { const d = document.createElement("div"); d.className = "dmg"; d.style.color = "#ffd27a";
+    if (dmg) { const d = document.createElement("div"); d.className = "dmg" + (B.burst ? " hot" : "");
+      d.style.color = B.burst ? "#ff7a3d" : "#ffd27a";
       d.style.cssText += `left:${w * (side === "right" ? 0.8 : 0.12)}px;top:${h * 0.3}px`; d.textContent = "-" + Math.round(dmg);
       box.appendChild(d); setTimeout(() => d.remove(), 820); }
     const F = side === "right" ? $("#figR") : $("#figL");
@@ -2275,10 +2525,11 @@ function finish() {
   }
   if (B.kind === "boss") {
     const cleared = B.correct >= 100;
-    if (cleared) { s.boss.wins++; C.addCoin(300); B.coinEarn += 300; C.addXp(120); B.xpEarn += 120; s.boss.cleared = true; }
+    if (cleared) { const bc = cfg().firstCoin; s.boss.wins++; C.addCoin(bc); B.coinEarn += bc; C.addXp(120); B.xpEarn += 120; s.boss.cleared = true; }
     s.boss.best = Math.max(s.boss.best, B.correct);
   }
   s.stats.rounds++;
+  s.today.rounds = (s.today.rounds || 0) + 1;
   C.save(); V.refreshChrome();
   C.sfx.level();
   showResult({ recallRate, acc, bonus, stars, win });
@@ -2296,7 +2547,7 @@ function showResult(d) {
   const old = $("#resOv"); if (old) old.remove();
   const ov = document.createElement("div"); ov.id = "resOv"; ov.className = "mask";
   ov.innerHTML = `<div class="dialog brk" style="width:min(1020px,95vw)">
-    <div class="row between center"><div class="h2">${d.win ? (B.kind === "boss" ? "教官试炼结算" : "行动报告") : "行动失败"}</div>
+    <div class="row between center"><div class="h2">${d.win ? (B.kind === "boss" ? "英语总监结算" : "行动报告") : "行动失败"}</div>
       <span class="dim mono">${esc(C.bookName())}${B.kind === "exp" ? " · " + B.stageId : ""}</span></div>
     ${d.win ? "" : `<p class="bad mt6">生命值耗尽。已完成的单词进度仍然保留，可以再来一次。</p>`}
     <div class="grid3 res-grid mt16" style="grid-template-columns:repeat(4,1fr)">
@@ -2337,7 +2588,7 @@ function bigStat(l, v, u) { return `<div class="w-card" style="text-align:center
 
 /* ---------------- 事件委托 ---------------- */
 document.addEventListener("click", e => {
-  const t = e.target.closest("[data-b],[data-skill],[data-opt],[data-say]");
+  const t = e.target.closest("[data-b],[data-skill],[data-opt],[data-pick],[data-say]");
   if (!t) return;
   const b = t.dataset.b;
   if (b === "fire") fire();
@@ -2348,6 +2599,7 @@ document.addEventListener("click", e => {
   else if (b === "slow") { C.speak(cur().w); }
   else if (b === "say") { if (cur()) C.speak(cur().w); }
   else if (b === "next") { if (B && B.picked != null && !B.over) { B.picked = null; advance(); } }
+  else if (b === "reveal") { if (B && B.qopts && B.qpick == null) { const k = B.qopts.findIndex(x => x.correct); if (k >= 0) B.qpick = k; draw(); setTimeout(() => { if (B && !B.over) advance(); }, 1000); } }
   else if (b === "book") { V.go("gear"); }
   else if (b === "again") { const o = $("#resOv"); if (o) o.remove(); V.go(B.kind === "exp" ? "map" : "study"); }
   else if (b === "back") { const o = $("#resOv"); if (o) o.remove(); V.go("study"); }
@@ -2355,6 +2607,7 @@ document.addEventListener("click", e => {
   else if (b === "checkin") { const o = $("#resOv"); if (o) o.remove(); C.updateStreak(); C.save(); V.go("study"); C.toast("已记录今日打卡，连续 " + C.S.streak.cur + " 天", "ok"); }
   else if (t.dataset.skill != null) useSkill(+t.dataset.skill);
   else if (t.dataset.opt != null) answer(+t.dataset.opt);
+  else if (t.dataset.pick != null) pickSpell(+t.dataset.pick);
   else if (t.dataset.say) C.speak(t.dataset.say);
 });
 document.addEventListener("keydown", e => {
@@ -2364,7 +2617,7 @@ document.addEventListener("keydown", e => {
   if (["1", "2", "3", "4"].includes(e.key) && document.activeElement !== $("#type")) { useSkill(+e.key - 1); e.preventDefault(); }
 });
 
-window.Battle = { start, cfg, get B() { return B; }, stop: () => { stopTimer(); B = null; } };
+window.Battle = { start, cfg, get B() { return B; }, stop: () => { stopTimer(); B = null; document.documentElement.classList.remove("kb-open"); try { const a = document.activeElement; if (a && a.blur) a.blur(); } catch (x) {} } };
 })();
 
 </script>
@@ -2379,7 +2632,7 @@ window.Battle = { start, cfg, get B() { return B; }, stop: () => { stopTimer(); 
 "use strict";
 const C = window.Core, V = window.Views, B = () => window.Battle;
 const $ = C.$, esc = C.esc, fmt = C.fmt, clamp = C.clamp;
-const NAVS = ["base", "study", "repo", "ops", "gear", "map"];
+const NAVS = ["base", "study", "repo", "ops", "gear", "task"];
 
 /* ---------------- 弹窗基础 ---------------- */
 let dlgStack = 0;
@@ -2488,6 +2741,50 @@ function dlgHtml(name, arg) {
     return `<div class="h2">今日已膜拜</div><p class="dim mt12">排行榜榜首每天只能膜拜一次，明天再来领取 ${C.coinSvg()} 10 哈弗币。</p>
       <div class="hr"></div><button class="btn go" style="width:100%" data-close="1">知道了</button>`;
   }
+
+  if (name === "bossTier") {
+    const TIERS = [
+      ["热身", "50 词 · 2,500 血量", "入场 200 币 · 奖励 600 币", 200, 600],
+      ["标准", "100 词 · 5,000 血量", "入场 400 币 · 奖励 1,200 币", 400, 1200],
+      ["极限", "150 词 · 8,000 血量", "入场 600 币 · 奖励 2,400 币", 600, 2400]
+    ];
+    return `<div class="row between center"><div class="h2">英语总监 · 选择挑战档位</div><button class="close-x" data-close="1">×</button></div>
+      <p class="dim mt6">总监坐镇指挥中庭，答错会被压制扣血。档位越高，词量与奖励越高。当前持有 ${C.coinSvg()} <b class="mono">${fmt(s.coin)}</b>。</p>
+      <div class="col gap12 mt16">
+        ${TIERS.map(([t, d, r, fee, rew], i) => `<button class="w-card row between center" data-act="startBoss" data-i="${i + 1}" style="text-align:left;padding:16px 18px;${s.coin < fee ? "opacity:.5;cursor:not-allowed" : ""}">
+          <span><span style="font-size:18px;color:#fff;font-weight:700">${t}</span> <span class="dim" style="font-size:13px">${d}</span>
+          <div class="dim3 mt4" style="font-size:12.5px">${r}</div></span>
+          <span class="mono acc">入场 ${fee}</span></button>`).join("")}
+      </div>
+      <div class="hr"></div><button class="btn" style="width:100%" data-close="1">取消</button>`;
+  }
+
+  if (name === "version") {
+    return `<div class="row between center"><div class="h2">版本更新</div><button class="close-x" data-close="1">×</button></div>
+      <div class="col gap12 mt16">
+        ${[["v1.2", "手机横屏适配；干员阵容补齐「野火」；连击与爆发特效强化；首页与任务中心对齐原版。"],
+           ["v1.1", "错题复仇局；分阶段弹道射击动画；触屏操作重做；教官头像更换。"],
+           ["v1.0", "词锋行动首个版本：词汇行动 / 远征战场 / 记忆训练 / 特战干员 / 战备配置。"]].map(([v, d]) => `<div class="w-card" style="padding:14px 16px;text-align:left">
+          <div class="mono acc" style="font-size:15px">${v}</div><div class="dim mt6" style="font-size:13px">${d}</div></div>`).join("")}
+      </div>
+      <p class="dim3 mt12" style="font-size:12px">本复刻版为单文件离线应用，进度保存在本机浏览器。</p>`;
+  }
+
+  if (name === "voicelib") {
+    let list = [];
+    try { list = (window.speechSynthesis ? speechSynthesis.getVoices() : []).filter(v => /^en/i.test(v.lang)); } catch (e) { }
+    return `<div class="row between center"><div class="h2">语音库</div><button class="close-x" data-close="1">×</button></div>
+      <p class="dim mt6">选择朗读单词的系统语音。列表来自本机浏览器自带的英文语音，不联网、不下载。</p>
+      ${list.length ? `<div class="col gap8 mt16" style="max-height:420px;overflow-y:auto">
+        <button class="w-card row between center ${!s.settings.voice ? "on" : ""}" data-act="pickVoice" data-i="" style="text-align:left">
+          <span style="color:#fff">自动（推荐英文女声）</span>${!s.settings.voice ? '<span class="acc mono">使用中</span>' : ""}</button>
+        ${list.map(v => `<button class="w-card row between center ${s.settings.voice === v.name ? "on" : ""}" data-act="pickVoice" data-i="${esc(v.name)}" style="text-align:left">
+          <span style="min-width:0"><span style="color:#fff">${esc(v.name)}</span> <span class="dim3 mono" style="font-size:11.5px">${esc(v.lang)}</span></span>
+          ${s.settings.voice === v.name ? '<span class="acc mono">使用中</span>' : ""}</button>`).join("")}
+      </div>` : `<div class="panel mt16" style="padding:26px;text-align:center" class="dim">当前浏览器暂未返回英文语音列表，稍等片刻再打开，或直接使用「自动」。</div>`}
+      <div class="hr"></div><div class="row gap12"><button class="btn go" style="flex:1" data-act="testTts">试听</button>
+      <button class="btn" style="flex:1" data-close="1">关闭</button></div>`;
+  }
   return "";
 }
 
@@ -2568,8 +2865,13 @@ function startAction(mode, extra) {
     case "mem": kind = "mem"; rows = rowsForWeak(Math.max(10, s.plan.per * 2)); break;
     case "revenge": kind = "revenge"; rows = rowsForWrong(20);
       if (!rows.length) { C.toast("错词本是空的，先去战斗中累积一些错词再来复仇", "warn"); return; } break;
-    case "boss": kind = "boss"; rows = rowsForCount(100);
-      if (rows.length < 100) { C.toast("教官试炼需要至少 100 个词条，当前词书只有 " + rows.length + " 词", "bad"); return; } break;
+    case "boss": kind = "boss"; {
+      const t = clamp(extra || 2, 1, 3);
+      rows = rowsForCount([0, 50, 100, 150][t]);
+      if (rows.length < 20) { C.toast("可练习的词条不足，英语总监挑战至少需要 20 个词条", "bad"); return; }
+      extra = t;
+      break;
+    }
     case "exp": kind = "exp"; {
       const id = extra || V.sel.stage;
       if (!id) { V.go("map"); C.toast("先在远征战场选择一个关卡", "warn"); return; }
@@ -2581,7 +2883,7 @@ function startAction(mode, extra) {
     case "free": kind = "new"; rows = extra || rowsForNew(s.plan.per); break;
     default: kind = "new"; rows = rowsForNew(s.plan.per);
   }
-  BT.start(kind, { rows, stage: mode === "exp" ? extra : null });
+  BT.start(kind, { rows, stage: mode === "exp" ? extra : null, tier: mode === "boss" ? extra : null });
 }
 
 /* ---------------- 存档 ---------------- */
@@ -2638,7 +2940,7 @@ function doImport(text, filename) {
 
 /* ---------------- 事件委托 ---------------- */
 document.addEventListener("click", e => {
-  const t = e.target.closest("[data-nav],[data-go],[data-act],[data-book],[data-per],[data-daily],[data-filter],[data-mode],[data-set],[data-fx],[data-free],[data-stage],[data-op],[data-skilltab],[data-repo],[data-fav],[data-close],[data-tab],[data-i]");
+  const t = e.target.closest("[data-nav],[data-go],[data-act],[data-book],[data-per],[data-daily],[data-filter],[data-mode],[data-set],[data-fx],[data-free],[data-stage],[data-op],[data-skilltab],[data-repo],[data-fav],[data-close],[data-tab],[data-i],[data-task]");
   if (!t) return;
   const s = C.S, d = t.dataset;
 
@@ -2651,7 +2953,7 @@ document.addEventListener("click", e => {
   if (d.nav) { V.go(d.nav); return; }
   if (d.go) {
     const id = d.go;
-    if (id === "boss") { startAction("boss"); return; }
+    if (id === "boss") { openDlg("bossTier"); return; }
     if (id === "mem") { startAction("mem"); return; }
     if (id === "revenge") { startAction("revenge"); return; }
     V.go(id); return;
@@ -2697,6 +2999,30 @@ function handleAct(a, el) {
   switch (a) {
     case "voice": s.settings.tts = !s.settings.tts; C.save(); V.refreshChrome(); C.toast("单词朗读：" + (s.settings.tts ? "已开启" : "已关闭"), s.settings.tts ? "ok" : "warn"); if (s.settings.tts) C.speak("hello"); return;
     case "sfxmenu": openDlg("sfx"); return;
+    case "version": openDlg("version"); return;
+    case "voicelib": openDlg("voicelib"); return;
+    case "pickVoice": {
+      s.settings.voice = el.getAttribute("data-i") || "";
+      C.save(); openDlg("voicelib"); C.speak("vocabulary");
+      C.toast(s.settings.voice ? "已切换语音：" + s.settings.voice : "已恢复自动语音", "ok"); return;
+    }
+    case "startBoss": {
+      const tier = clamp(+(el.getAttribute("data-i") || 2), 1, 3);
+      const fee = [0, 200, 400, 600][tier];
+      if (s.coin < fee) { C.toast("哈弗币不足，该档位需要入场 " + fee + " 币", "bad"); C.sfx.err(); return; }
+      C.addCoin(-fee); C.save(); closeDlg();
+      C.toast("英语总监 · " + ["热身", "标准", "极限"][tier - 1] + " 挑战开始，入场 " + fee + " 币", "warn");
+      startAction("boss", tier); return;
+    }
+    case "claimTask": {
+      const id = el.dataset.task;
+      const def = V.taskDefs().find(x => x.id === id);
+      if (!def || !def.ok) { C.toast("该任务尚未完成", "warn"); return; }
+      s.tasks = s.tasks && s.tasks.day === C.dayKey() ? s.tasks : { day: C.dayKey(), claimed: [] };
+      if (s.tasks.claimed.includes(id)) { C.toast("今日已领取过该奖励", "warn"); return; }
+      s.tasks.claimed.push(id); C.addCoin(def.coin); C.save(); V.render(); V.refreshChrome();
+      C.sfx.coin(); C.toast("任务完成，" + C.coinSvg() + " " + def.coin + " 哈弗币已到账", "ok"); return;
+    }
     case "fxmenu": openDlg("fx"); return;
     case "allOn": ["tts", "sfx", "bgm"].forEach(k => s.settings[k] = true); C.save(); openDlg("sfx"); return;
     case "allOff": ["tts", "sfx", "bgm"].forEach(k => s.settings[k] = false); C.save(); openDlg("sfx"); return;
